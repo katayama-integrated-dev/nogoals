@@ -4,6 +4,7 @@ import Site.Render
 import Site.Bodies.Index
 import Site.Bodies.Guarantees
 import Site.Bodies.Start
+import Site.Bodies.About
 
 namespace NoGoalsSite
 
@@ -14,6 +15,7 @@ def body : PageId → List Block
   | .index => Bodies.index
   | .guarantees => Bodies.guarantees
   | .start => Bodies.start
+  | .about => Bodies.about
 
 def staticPage (id : PageId) : PageDef :=
   let page (description lead : L) (heroClass : String) (titleTag : Option L := none) : PageDef :=
@@ -38,6 +40,11 @@ def staticPage (id : PageId) : PageDef :=
        s!"This guide covers copying the scaffold, running the first successful audit and understanding {product}'s limitations."⟩
       ⟨"ひな形は、そのままで監査に合格します。", "The scaffold passes the audit without modification."⟩
       "hero-plain"
+  | .about =>
+      let summary : L :=
+        ⟨s!"nogoals.org の運営者、このサイトが収集する情報、{product} のライセンス、連絡先を掲載しています。",
+         s!"This page covers who runs nogoals.org, what the site collects, the {product} licence and how to reach us."⟩
+      page summary summary "hero-plain"
 
 def pages : List PageDef := PageId.all.map staticPage
 

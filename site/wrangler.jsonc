@@ -11,10 +11,14 @@
     "directory": "./build",
     // Cloudflare Pages serving rules, which the link gate models: /x/ ↦ x/index.html.
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
+    "not_found_handling": "404-page"
   },
   // Keep the workers.dev route too: it is the preview hostname and the
   // fallback while the custom domain is not attached.
   "workers_dev": true,
-  "routes": [{ "pattern": "nogoals.org", "custom_domain": true }]
+  // The apex is canonical: every page carries a canonical link to nogoals.org.
+  "routes": [
+    { "pattern": "nogoals.org", "custom_domain": true },
+    { "pattern": "www.nogoals.org", "custom_domain": true }
+  ]
 }

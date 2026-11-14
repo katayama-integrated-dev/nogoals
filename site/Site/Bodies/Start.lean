@@ -10,6 +10,14 @@ def start : List Block := [
         text :=
           ⟨s!"elan（Lean のバージョンは {product} が固定します）、Node（22 系なら 22.22 以上、または 24.8 以上）、jq。初回のビルドは Mathlib を取得するので時間がかかります。",
            s!"elan (the Lean version is pinned by {product}), Node (22.22 or newer within 22.x, or 24.8 or newer), and jq. The first build fetches Mathlib and takes a while."⟩ },
+      { title := ⟨s!"{product} を取得する", s!"Get {product}"⟩
+        text :=
+          ⟨s!"{product} は GitHub で公開しています。ひな形はリポジトリの中にあります。",
+           s!"{product} is published on GitHub. The scaffold is inside the repository."⟩
+        code := some
+          { caption := NoGoals.DSL.L.same "Shell"
+            lines := [
+              ⟨.plain, s!"git clone https://github.com{repoPath}"⟩] } },
       { title := ⟨"ひな形をコピーする", "Copy the scaffold"⟩
         text :=
           ⟨s!"{product} をチェックアウトしたディレクトリの隣に、最小構成のサイトを置きます。このサイトは、そのままで監査に合格します。",

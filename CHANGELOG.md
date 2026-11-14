@@ -4,6 +4,22 @@ All notable changes to NoGoals are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## 0.1.1 — November 14, 2026
+
+### Added
+
+- Get started names where NoGoals comes from: a step that clones the public repository before the scaffold is copied from it.
+- nogoals.org has an About page in Japanese and English: who runs the site, what it collects, the licence and how to reach us. The footer links to it.
+- nogoals.org also answers at www.nogoals.org; every page's canonical link names the apex.
+
+### Fixed
+
+- The not-found pages the build writes (`404.html`, `ja/404.html`) are served: the Worker answered unknown paths with an empty 404 body because `not_found_handling` was `none`.
+
+### Changed
+
+- `./verify.sh` runs the process-boundary tests (`nogoals-test-io`), so CI checks the html-validate wrapper's fail-closed handling.
+
 ## 0.1.0 — October 8, 2026
 
 Initial public release.

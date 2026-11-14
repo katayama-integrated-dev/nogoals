@@ -26,6 +26,9 @@ echo
 echo "== tests + axiom audit (kernel-level sorry/axiom check) =="
 lake build NoGoalsTest
 echo
+echo "== process-boundary tests (fake html-validate executables) =="
+lake exe nogoals-test-io
+echo
 
 # --- counts (measured, never asserted) ---------------------------------------
 PUBLIC_THEOREMS=$( (grep -rEh '^\s*theorem ' NoGoals --include='*.lean' || true) | wc -l | tr -d ' ')

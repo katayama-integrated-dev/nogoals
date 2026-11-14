@@ -12,9 +12,10 @@ inductive PageId
   | index
   | guarantees
   | start
+  | about
 deriving DecidableEq, Repr, Inhabited
 
-def PageId.all : List PageId := [.index, .guarantees, .start]
+def PageId.all : List PageId := [.index, .guarantees, .start, .about]
 
 /-- A page's title: its `<h1>`, its navigation label, and the label of a
     link that simply goes there. Said once. -/
@@ -22,6 +23,7 @@ def PageId.title : PageId → L
   | .index => ⟨"壊れたサイトは、ビルドできない。", "Broken websites don't build."⟩
   | .guarantees => ⟨"何を検査するか", "What is checked"⟩
   | .start => ⟨"はじめる", "Get started"⟩
+  | .about => ⟨"このサイトについて", "About this site"⟩
 
 theorem PageId.all_complete : ∀ p : PageId, p ∈ PageId.all := by
   intro p; cases p <;> decide
@@ -57,6 +59,16 @@ structure Entry where
   mechanism : String
   scope : NoGoals.Compile.GuaranteeScope
 
+/-- A run of a paragraph: text, or a link inside it. Both languages give
+    their runs in the same order. -/
+inductive Run
+  | text (t : L)
+  /-- A link to `/verification/`, in the page's language. -/
+  | report (label : L)
+  | external (url : NoGoals.Url.Safe) (label : L)
+  /-- A `mailto:` link that shows its address. -/
+  | mail (address : String)
+
 structure Step where
   title : L
   text : L
@@ -65,7 +77,8 @@ structure Step where
 /-- The site's presentational vocabulary. -/
 inductive Block
   | section (id : Option Segment) (heading : L) (children : List Block)
-  | prose (paragraphs : List L)
+  /-- Paragraphs, each a list of runs. -/
+  | linked (paragraphs : List (List Run))
   | code (c : Code)
   | compare (left right : Code)
   | cards (items : List Card)
@@ -75,5 +88,8 @@ inductive Block
   /-- The link to `/verification/`, the one page NoGoals itself emits. -/
   | verificationLink (note : L)
   | cta (target : PageId) (label : L)
+
+/-- Plain paragraphs: `linked` with text runs only. -/
+def Block.prose (paragraphs : List L) : Block := .linked (paragraphs.map fun p => [.text p])
 
 end NoGoalsSite
